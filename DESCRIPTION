@@ -15,6 +15,7 @@ Encoding: UTF-8
 LazyData: true
 Imports:
     ggplot2,
+    ggnewscale,
     dplyr,
     magrittr,
     RBioFormats,
@@ -23,7 +24,6 @@ Imports:
     base64enc
 Suggests:
     testthat,
-    ggnewscale,
     EBImage,
     knitr,
     rmarkdown

@@ -52,8 +52,6 @@ add_points <- function(p, df, x = "x", y = "y", colour_by = NULL, palette = NULL
   df[[colour_by]] <- factor(as.character(v), levels = lev)
 
   if (p$scales$has_scale("colour")) {
-    if (!requireNamespace("ggnewscale", quietly = TRUE))
-      stop("p already has a colour scale; install ggnewscale to add a second one", call. = FALSE)
     # fresh Guides object so new_scale_colour() can't rename guides on copies of p;
     # ggproto(NULL, p$guides) looks equivalent but overflows the S7 node stack
     g <- p$guides$guides
