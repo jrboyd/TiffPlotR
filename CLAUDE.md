@@ -233,8 +233,10 @@ Use `devtools::test()` for the whole suite. Shape-class tests are small and fine
 
 ## Tooling
 
-- Optional dependencies (Suggests) are `ggnewscale` (needed by `add_points()` on plots that
-  already have a colour scale) and `EBImage` (needed by `label_polygons()`). Both are
+- `ggnewscale` is in Imports, not Suggests: every rgb/colorized plot has a colour scale (the
+  channel legend), so `add_points()` on a composite always needs it, and the vignette failed on
+  machines without it.
+- The one optional dependency (Suggests) is `EBImage`, needed by `label_polygons()`. It is
   installed in `R_LIBS_USER`.
 - DESCRIPTION has an explicit `Collate:`, so a new `R/*.R` file must be added there.
 - Code uses `future`, `future.apply`, `parallel`, `data.table` and `tibble`, but none of

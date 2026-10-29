@@ -8,7 +8,6 @@ library(testthat)
 }
 
 test_that("add_points leaves sibling copies' colour guide untouched", {
-  skip_if_not_installed("ggnewscale")
   p <- .legend_plot()
   p1 <- p
   before <- names(p1$guides$guides)
@@ -21,7 +20,6 @@ test_that("add_points leaves sibling copies' colour guide untouched", {
 })
 
 test_that("add_points on a colorized image keeps a buildable plot", {
-  skip_if_not_installed("ggnewscale")
   rect <- TiffRect(0, 100, 0, 100)
   img <- fetchTiffData.colorized(exampleTiff(), rect = rect,
                                  channel_colors = list("red", "green", "blue"))
